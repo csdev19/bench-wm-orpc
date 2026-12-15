@@ -1,0 +1,64 @@
+{
+  "name": "@orpc/evlog",
+  "version": "2.0.0-beta.53",
+  "description": "Evlog integration for oRPC: wide-event logging for typesafe APIs",
+  "keywords": [
+    "evlog",
+    "logging",
+    "observability",
+    "orpc",
+    "typescript",
+    "wide-events"
+  ],
+  "homepage": "https://orpc.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/middleapi/orpc.git",
+    "directory": "packages/evlog"
+  },
+  "funding": [
+    "https://github.com/sponsors/dinwwwh",
+    "https://opencollective.com/middleapi"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./node": "./src/adapters/node.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./node": {
+        "types": "./dist/adapters/node.d.ts",
+        "import": "./dist/adapters/node.js",
+        "default": "./dist/adapters/node.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown"
+  },
+  "dependencies": {
+    "@orpc/client": "workspace:*",
+    "@orpc/server": "workspace:*",
+    "@orpc/shared": "workspace:*",
+    "@standard-server/core": "~0.16.0"
+  },
+  "devDependencies": {
+    "evlog": "^2.34.0"
+  },
+  "peerDependencies": {
+    "evlog": ">=2.18.1"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "name": "@orpc/node",
+  "version": "2.0.0-beta.53",
+  "description": "Node.js plugins for oRPC: static file serving, temporary file uploads, and batch response compression",
+  "keywords": [
+    "compression",
+    "file-upload",
+    "node",
+    "nodejs",
+    "orpc",
+    "static-files",
+    "typescript"
+  ],
+  "homepage": "https://orpc.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/middleapi/orpc.git",
+    "directory": "packages/node"
+  },
+  "funding": [
+    "https://github.com/sponsors/dinwwwh",
+    "https://opencollective.com/middleapi"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown"
+  },
+  "dependencies": {
+    "@orpc/server": "workspace:*",
+    "@orpc/shared": "workspace:*",
+    "@standard-server/core": "~0.16.0",
+    "@standard-server/fetch": "~0.16.0",
+    "@standard-server/node": "~0.16.0",
+    "mime": "^4.1.2"
+  },
+  "devDependencies": {
+    "@orpc/client": "workspace:*",
+    "supertest": "^7.3.1"
+  }
+}
