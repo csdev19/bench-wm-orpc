@@ -1,0 +1,159 @@
+{
+  "name": "@orpc/server",
+  "version": "2.0.0-beta.54",
+  "description": "Build typesafe APIs with oRPC: RPC and OpenAPI support, middleware, and adapters for Node.js, Bun, Deno, Fetch, Fastify, WebSocket, AWS Lambda, and more",
+  "keywords": [
+    "api",
+    "aws-lambda",
+    "bun",
+    "deno",
+    "fastify",
+    "middleware",
+    "nodejs",
+    "openapi",
+    "orpc",
+    "rpc",
+    "server",
+    "typesafe",
+    "typescript",
+    "websocket"
+  ],
+  "homepage": "https://orpc.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/middleapi/orpc.git",
+    "directory": "packages/server"
+  },
+  "funding": [
+    "https://github.com/sponsors/dinwwwh",
+    "https://opencollective.com/middleapi"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/extensions/callable.js"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./helpers": "./src/helpers/index.ts",
+    "./plugins": "./src/plugins/index.ts",
+    "./standard": "./src/adapters/standard/index.ts",
+    "./standard-peer": "./src/adapters/standard-peer/index.ts",
+    "./fetch": "./src/adapters/fetch/index.ts",
+    "./node": "./src/adapters/node/index.ts",
+    "./aws-lambda": "./src/adapters/aws-lambda/index.ts",
+    "./fastify": "./src/adapters/fastify/index.ts",
+    "./websocket": "./src/adapters/websocket/index.ts",
+    "./message-port": "./src/adapters/message-port/index.ts",
+    "./crossws": "./src/adapters/crossws/index.ts",
+    "./extensions/callable": "./src/extensions/callable.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./helpers": {
+        "types": "./dist/helpers/index.d.ts",
+        "import": "./dist/helpers/index.js",
+        "default": "./dist/helpers/index.js"
+      },
+      "./plugins": {
+        "types": "./dist/plugins/index.d.ts",
+        "import": "./dist/plugins/index.js",
+        "default": "./dist/plugins/index.js"
+      },
+      "./standard": {
+        "types": "./dist/adapters/standard/index.d.ts",
+        "import": "./dist/adapters/standard/index.js",
+        "default": "./dist/adapters/standard/index.js"
+      },
+      "./standard-peer": {
+        "types": "./dist/adapters/standard-peer/index.d.ts",
+        "import": "./dist/adapters/standard-peer/index.js",
+        "default": "./dist/adapters/standard-peer/index.js"
+      },
+      "./fetch": {
+        "types": "./dist/adapters/fetch/index.d.ts",
+        "import": "./dist/adapters/fetch/index.js",
+        "default": "./dist/adapters/fetch/index.js"
+      },
+      "./node": {
+        "types": "./dist/adapters/node/index.d.ts",
+        "import": "./dist/adapters/node/index.js",
+        "default": "./dist/adapters/node/index.js"
+      },
+      "./aws-lambda": {
+        "types": "./dist/adapters/aws-lambda/index.d.ts",
+        "import": "./dist/adapters/aws-lambda/index.js",
+        "default": "./dist/adapters/aws-lambda/index.js"
+      },
+      "./fastify": {
+        "types": "./dist/adapters/fastify/index.d.ts",
+        "import": "./dist/adapters/fastify/index.js",
+        "default": "./dist/adapters/fastify/index.js"
+      },
+      "./websocket": {
+        "types": "./dist/adapters/websocket/index.d.ts",
+        "import": "./dist/adapters/websocket/index.js",
+        "default": "./dist/adapters/websocket/index.js"
+      },
+      "./message-port": {
+        "types": "./dist/adapters/message-port/index.d.ts",
+        "import": "./dist/adapters/message-port/index.js",
+        "default": "./dist/adapters/message-port/index.js"
+      },
+      "./crossws": {
+        "types": "./dist/adapters/crossws/index.d.ts",
+        "import": "./dist/adapters/crossws/index.js",
+        "default": "./dist/adapters/crossws/index.js"
+      },
+      "./extensions/callable": {
+        "types": "./dist/extensions/callable.d.ts",
+        "import": "./dist/extensions/callable.js",
+        "default": "./dist/extensions/callable.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown"
+  },
+  "dependencies": {
+    "@orpc/client": "workspace:*",
+    "@orpc/contract": "workspace:*",
+    "@orpc/shared": "workspace:*",
+    "@standard-server/aws-lambda": "~0.16.0",
+    "@standard-server/core": "~0.16.0",
+    "@standard-server/fastify": "~0.16.0",
+    "@standard-server/fetch": "~0.16.0",
+    "@standard-server/node": "~0.16.0",
+    "@standard-server/peer": "~0.16.0",
+    "cookie": "^2.0.1"
+  },
+  "devDependencies": {
+    "crossws": "^0.4.17",
+    "fastify": "^5.12.8",
+    "supertest": "^7.3.1",
+    "ws": "^8.22.1",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "crossws": ">=0.3.4",
+    "fastify": ">=5.6.1"
+  },
+  "peerDependenciesMeta": {
+    "crossws": {
+      "optional": true
+    },
+    "fastify": {
+      "optional": true
+    }
+  }
+}

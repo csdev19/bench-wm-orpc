@@ -1,0 +1,63 @@
+{
+  "name": "@orpc/ai-sdk",
+  "version": "2.0.0-beta.54",
+  "description": "AI SDK integration for oRPC: turn contracts and procedures into typesafe AI SDK tools",
+  "keywords": [
+    "agents",
+    "ai",
+    "ai-sdk",
+    "llm",
+    "orpc",
+    "tools",
+    "typesafe",
+    "typescript"
+  ],
+  "homepage": "https://orpc.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/middleapi/orpc.git",
+    "directory": "packages/ai-sdk"
+  },
+  "funding": [
+    "https://github.com/sponsors/dinwwwh",
+    "https://opencollective.com/middleapi"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown"
+  },
+  "dependencies": {
+    "@orpc/client": "workspace:*",
+    "@orpc/contract": "workspace:*",
+    "@orpc/json-schema": "workspace:*",
+    "@orpc/openapi": "workspace:*",
+    "@orpc/server": "workspace:*",
+    "@orpc/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "ai": "^7.0.162",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "ai": ">=7.0.31"
+  }
+}

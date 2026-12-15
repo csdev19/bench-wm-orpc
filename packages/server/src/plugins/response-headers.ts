@@ -1,0 +1,70 @@
+import { toArray } from '@orpc/shared'
+import { mergeStandardHeaders } from '@standard-server/core'
+import { toStandardHeaders } from '@standard-server/fetch'
+
+import type { StandardHandlerOptions, StandardHandlerPlugin } from '../adapters/standard/index'
+
+/**
+ * The context shape into which the Response Headers Plugin injects `resHeaders`.
+ *
+ * @see {@link https://orpc.dev/docs/plugins/response-headers | Response Headers Plugin}
+ */
+export interface ResponseHeadersHandlerPluginContext {
+  /**
+   * Response headers as a Headers instance. This is injected by the Response Headers Plugin.
+   * When set before the response is sent, these headers will be included in the response. If not set, no additional headers will be added.
+   */
+  resHeaders?: Headers | undefined
+}
+
+/**
+ * The Response Headers Plugin allows you to set response headers in oRPC.
+ * It injects a resHeaders instance into the context, enabling you to modify response headers easily.
+ *
+ * @remarks
+ * **Warning**: In a `streaming` batch, only the cookies of the first procedure to respond reach the client.
+ *
+ * @see {@link https://orpc.dev/docs/plugins/response-headers | Response Headers Plugin}
+ */
+export class ResponseHeadersHandlerPlugin<
+  T extends ResponseHeadersHandlerPluginContext,
+> implements StandardHandlerPlugin<T> {
+  readonly name = '~response-headers'
+
+  /**
+   * Runs inside batch, so headers apply to each sub-response.
+   */
+  readonly before: readonly string[] = ['~batch']
+
+  init(options: StandardHandlerOptions<T>): StandardHandlerOptions<T> {
+    return {
+      ...options,
+      routingInterceptors: [
+        async (interceptorOptions) => {
+          const resHeaders = new Headers(interceptorOptions.context.resHeaders)
+
+          const result = await interceptorOptions.next({
+            ...interceptorOptions,
+            context: {
+              ...interceptorOptions.context,
+              resHeaders,
+            },
+          })
+
+          if (!result.response) {
+            return result
+          }
+
+          return {
+            ...result,
+            response: {
+              ...result.response,
+              headers: mergeStandardHeaders(result.response.headers, toStandardHeaders(resHeaders)),
+            },
+          }
+        },
+        ...toArray(options.routingInterceptors),
+      ],
+    }
+  }
+}
