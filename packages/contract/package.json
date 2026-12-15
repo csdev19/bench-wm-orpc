@@ -1,0 +1,65 @@
+{
+  "name": "@orpc/contract",
+  "version": "2.0.0-beta.53",
+  "description": "Define typesafe API contracts as the single source of truth for oRPC, powered by Standard Schema",
+  "keywords": [
+    "api",
+    "contract",
+    "contract-first",
+    "openapi",
+    "orpc",
+    "rpc",
+    "standard-schema",
+    "typesafe",
+    "typescript"
+  ],
+  "homepage": "https://orpc.dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/middleapi/orpc.git",
+    "directory": "packages/contract"
+  },
+  "funding": [
+    "https://github.com/sponsors/dinwwwh",
+    "https://opencollective.com/middleapi"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts",
+    "./plugins": "./src/plugins/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "import": "./dist/index.js",
+        "default": "./dist/index.js"
+      },
+      "./plugins": {
+        "types": "./dist/plugins/index.d.ts",
+        "import": "./dist/plugins/index.js",
+        "default": "./dist/plugins/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "prepack": "tsdown"
+  },
+  "dependencies": {
+    "@orpc/client": "workspace:*",
+    "@orpc/shared": "workspace:*",
+    "@standard-schema/spec": "^1.1.0"
+  },
+  "devDependencies": {
+    "arktype": "^2.2.9",
+    "valibot": "^1.5.0",
+    "zod": "^4.6.7"
+  }
+}
